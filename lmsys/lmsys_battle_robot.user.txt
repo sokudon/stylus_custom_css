@@ -1,0 +1,99 @@
+/* ==UserStyle==
+@name           arena.ai/text/side-by-side
+@namespace      github.com/openstyles/stylus
+@version        1.0.0
+@description    A new userstyle
+@author         Me
+==/UserStyle== */
+
+/* ==UserStyle==
+@name       lmarena.ai
+@version    2026/07/25
+@namespace  ?
+==/UserStyle== */
+
+@-moz-document domain("arena.ai") {
+/* ルート変数で背景の透過色を定義 */
+/* ルート変数で背景の透過色を定義 */
+:root {
+    --background: rgba(0, 0, 0, .13);
+    --text-primary: rgba(254, 254, 254, .97);
+    --text-secondary: rgb(255, 251, 251);
+    --surface-primary: rgba(0, 0, 0, 0);
+    --surface-secondary: 2 rgba(0, 0, 0, 0);
+    --sidebar-background: rgba(61, 106, 96, .46);
+    --sidebar-foreground: rgba(55, 118, 116, .49);
+
+    --interactive-active: rgba(0, 0, 0, 0);
+    --interactive-normal: rgba(0, 0, 0, 0);
+}
+.bg-surface-primary {
+    background-color: rgba(101, 206, 195, .49);
+}
+
+/* ページ全体の背景画像を設定 */
+body {
+           background-image:   linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+            url(https://raw.githubusercontent.com/sokudon/stylus_custom_css/refs/heads/master/lmsys/image_fx_.jpg) !important;
+        /*background-image: url(https://raw.githubusercontent.com/sokudon/stylus_custom_css/refs/heads/master/lmsys/image_fx_.jpg) !important;*/
+    /*background: url(data:image/jpeg;base64,....) !important;  no image toobig*/
+    /* 背景画像のURLを指定 */
+    background-size: cover;
+    /* 画像を画面全体にフィットさせる */
+    background-position: center;
+    /* 画像を中央に配置 */
+    background-repeat: no-repeat;
+    /* 画像の繰り返しを防止 */
+    background-attachment: fixed;
+    /* スクロールしても背景を固定 */
+}
+
+/* Overview内のテーブルとそのコンテナを透過 */
+.leaderboard-container,
+.table-container,
+table,
+table th,
+table td {
+    background: var(--background) !important;
+    /* 完全透過、特異性を高める */
+    border: none;
+    /* 枠線を削除 */
+}
+/* テーブルのテキストの視認性を確保 */
+table th,
+table td {
+    color: rgb(7, 230, 238);
+    /* テキストをカスタムプロパティで設定 */
+}
+
+/* ヘッダーやナビゲーションの背景を調整 */
+header,
+nav,
+.navbar {
+    background: var(--background) !important;
+    /* 半透明の背景 */
+    color: rgb(247 247 247 / .52);
+}
+
+/* ボタンやリンクのスタイルをカスタムプロパティで調整 */
+a,
+button {
+    background: var(--background) !important;
+    color: hsl(var(--interactive-on-cta));
+    border-radius: 4px;
+}
+
+a:hover,
+button:hover {
+    background: hsl(var(--interactive-cta-hover), 0.27);
+}
+
+/* 競合する背景スタイルを上書き */
+.table-container,
+.leaderboard-container,
+table {
+    background-color: transparent !important;
+    /* 強制的に透過 */
+
+}
+}
